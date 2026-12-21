@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.1](https://github.com/microtak/microtak-admin-web/compare/v0.13.0...v0.13.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** bump crates flagged by OSV-Scanner ([#21](https://github.com/microtak/microtak-admin-web/issues/21)) ([c703da0](https://github.com/microtak/microtak-admin-web/commit/c703da0eff37ca52e964995c680e6ac18fb0d1fa))
+
 ## [0.13.0](https://github.com/microtak/microtak-admin-web/compare/v0.12.0...v0.13.0) (2026-11-02)
 
 
