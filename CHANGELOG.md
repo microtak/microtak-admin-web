@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/microtak/microtak-admin-web/compare/v0.13.1...v0.14.0) (2026-12-27)
+
+
+### Features
+
+* **docker:** publish a container image with each release ([#23](https://github.com/microtak/microtak-admin-web/issues/23)) ([c361b1a](https://github.com/microtak/microtak-admin-web/commit/c361b1a46d7bcbc2dfc7cebcb373a2189f9a21e3))
+
 ## [0.13.1](https://github.com/microtak/microtak-admin-web/compare/v0.13.0...v0.13.1) (2026-12-21)
 
 
