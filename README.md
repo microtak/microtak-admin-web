@@ -232,6 +232,31 @@ microtak-server itself: this tool holds a powerful admin credential, and
 the license is chosen specifically so a modified version run as a hosted
 service has to share its changes back.
 
+### Container image
+
+Each release publishes `ghcr.io/microtak/microtak-admin-web` (tags
+`X.Y.Z`, `X.Y`, `X`, `latest`; linux/amd64 and linux/arm64) from the
+`Dockerfile`. It runs as an unprivileged user (uid 10001) and listens on
+`0.0.0.0:8090` inside the container; configure it with the environment
+above and mount the admin credential read-only:
+
+```sh
+docker run --rm -p 127.0.0.1:8090:8090 \
+  -v ./admin-creds:/creds:ro \
+  -e MICROTAK_ADMIN_WEB_SERVER=https://microtak.example.com:8443 \
+  -e MICROTAK_ADMIN_WEB_CERT=/creds/admin.pem \
+  -e MICROTAK_ADMIN_WEB_KEY=/creds/admin.key \
+  -e MICROTAK_ADMIN_WEB_CA=/creds/ca.pem \
+  -e MICROTAK_ADMIN_WEB_PASSWORD=change-me \
+  ghcr.io/microtak/microtak-admin-web:latest
+```
+
+Building it yourself needs a `microtak-server` checkout next to this one
+(the path dev-dependency, see "Development"), with the parent directory as
+the build context: `docker build -f microtak-admin-web/Dockerfile .`.
+Pull requests that change the `Dockerfile` or its workflow build it once
+(amd64, nothing pushed).
+
 ## Project layout
 
 ```
@@ -250,4 +275,5 @@ tailwind.config.js — scans src/**/*.rs for class names
 tests/
   e2e.rs       — end-to-end suite against a real microtak-server App
 flake.nix      — Nix package + NixOS module (see "Nix / NixOS")
+Dockerfile     — container image (see "Container image")
 ```
